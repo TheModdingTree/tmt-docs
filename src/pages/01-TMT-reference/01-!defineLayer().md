@@ -74,7 +74,7 @@ Total recorded currency gained. Must be finite. Defaults to the initial `points`
 - `resetTime` {type: number} {optional}\
 Elapsed seconds since the layer’s reset. Must be finite and nonnegative. Defaults to `0`.
 - `forceTooltip` {type: boolean} {optional}\
-Keeps supported layer and item tooltips visible. Defaults to `false`. Shift-clicking a layer’s tree node changes it.
+Keeps layer and item tooltips open. Defaults to `false`. Shift-clicking a layer’s tree node toggles it.
 - `upgrades` {type: Record<string, true>} {optional}\
 Initially purchased upgrades, keyed by ID. Other upgrades are omitted.
 - `buyables` {type: Record<string, DecimalSource>} {optional}\
@@ -184,7 +184,7 @@ Overrides the layer’s actionable item notification check. Returning `undefined
 - `resetNotify` {type: boolean} {optional} {callback: boolean | undefined}\
 Overrides the layer’s reset notification check. Returning `undefined` uses the built-in check, which is also the default behavior.
 
-Automatic action notifications check affordable upgrades and buyables, eligible clickable and grid actions, and completion of the active challenge. Automatic reset notifications use reset availability. Action glow takes priority over reset glow.
+Automatic action notifications check affordable upgrades and buyables, eligible clickable and grid actions, and completion of the active challenge. Automatic reset notifications use reset availability. Action glow takes priority over reset glow. Glows on visible layer nodes and layer tabs refresh every 200 ms, with earlier refreshes after actions such as purchases and hotkeys.
 
 ## setup: reset and retention
 
@@ -198,6 +198,10 @@ It accepts the following properties for determining how it functions:
 
 - `type` {type: "normal" | "static" | "custom" | "none"} {required}\
 A normal reset calculates layer currency gain based on a given currency. A static reset calculates layer currency gain based on a given currency, but scales the cost of the layer currency based on your current amount of it. A custom reset has no built-in cost or affordability behavior and is controlled through callbacks. A none reset disables reset behavior but still allows forced and challenge resets.
+- `resetPoints` {type: boolean} {optional}\
+Controls whether reset effects reset the mod’s main currency. Defaults to `true` and applies to all reset types.
+- `resetsNothing` {type: boolean} {optional} {callback}\
+Defaults to `false`. When `true`, a reset grants its usual currency and updates `best` and `total`, then skips reset hooks, immediate milestone and achievement checks, target resets, resource clearing, and the source timer reset. Forced resets and challenge entry and exit follow their usual reset sequence.
 - `targets` {type: object} {optional}\
 Controls which other layers are reset when a layer is reset. Defaults to resetting layers with a lower metadata `row`. `targets` is configured through three properties:
   - `include` {type: LayerHandle[]} {optional}\
@@ -207,7 +211,7 @@ Controls which other layers are reset when a layer is reset. Defaults to resetti
   - `only` {type: LayerHandle[]} {optional}\
   Replaces the default row-based target set with this list. `include` and `exclude` are applied afterward.
 
-Normal and static resets accept `resource`, `requires`, and the shared formula factors below. Softcap fields are only accepted for normal resets. `base` and `canMax` are only accepted for static resets. Custom resets accept `gain`, `canReset`, and `nextRequirement` instead of formula fields. A `"none"` reset accepts only `type` and `targets`.
+Normal and static resets accept `resource`, `requires`, and the shared formula factors below. Softcap fields are only accepted for normal resets. `base` and `canMax` are only accepted for static resets. Custom resets accept `gain`, `canReset`, and `nextRequirement` instead of formula fields. A `"none"` reset accepts `type`, `resetPoints`, and `targets`.
 
 - `resource` {type: DecimalResource} {required when: reset.type is "normal" or "static"}\
 Controls what resource is used in reset gain calculation.
@@ -300,7 +304,7 @@ retention: context => ({
 
 Runs as `onReset(context)` for the source of a reset and for each incoming target after its state is reset. The context’s `layerState` belongs to that target. See [Reset Contexts](01/06?s=reset-contexts) for the reset metadata available here and while evaluating `retention`.
 
-An ordinary prestige grants source currency, updates best and total, runs the source hook, awards milestones and achievements, resets targets in lower rows, resets the base resource, and resets the source’s timer. The source itself is not reset.
+An ordinary prestige grants source currency, updates best and total, runs the source hook, and checks milestones and achievements. It then resets the configured targets from higher rows to lower rows, checking milestones and achievements again after each target’s hook. It resets the applicable resources and resets the source’s timer. The source itself is not reset.
 
 `context.forceReset({})` grants no currency and defaults to preserving source state. `context.forceReset({ resetSource: true })` resets the source after incoming targets and then calls its hook. Challenge entry and exit grant no currency.
 
@@ -496,7 +500,7 @@ Collections default to no entries. Use item IDs in context commands.
 
 Feature `unlocked` properties default to `true`. Ordinary interactions also require an unlocked, non-deactivated layer. Hiding an item differs from disabling an unaffordable action. Progression awards have their own rules described below.
 
-Item display and eligibility calculations receive read-only item contexts with `context.id`. Action hooks receive writable contexts. Bars use layer contexts, and clickables and grids provide their local contexts. Styles and classes default to no overrides. Markers default to no marker except for the challenge completion indicator. Titles with a fallback display the item ID. Supplemental text and tooltips default to `""`.
+Item display and eligibility calculations receive read-only item contexts with `context.id`. Action hooks receive writable contexts. Bars use layer contexts, and clickables and grids provide their local contexts. Styles and classes default to no overrides. Markers default to no marker except for the challenge completion indicator. Titles with a fallback display the item ID. Supplemental text defaults to `""`.
 
 Effects supply values for your formulas, they are not magically applied. Missing or inactive effects return `undefined`. Deactivation suppresses active effects while preserving state. Upgrade, challenge, milestone, and achievement effects also depend on earned ownership. Returned effect snapshots are read-only.
 
@@ -513,7 +517,7 @@ Applies CSS classes to the item.
 - `mark` {type: boolean | string} {optional} {callback}\
 Shows a star when `true`, a custom image when given a URL, or no marker when `false`.
 - `tooltip` {type: string} {optional} {callback} {html}\
-Text shown in the item’s tooltip.
+Shows a scrollable tooltip on hover. Available on every item type.
 - `branches` {type: ItemBranchDefinition[]} {optional}\
 Visual connections to other items in the same collection. An item ID uses the default connection appearance. Customize a connection through these fields:
   - `target` {type: string} {required}\
@@ -686,7 +690,7 @@ Applies classes to the challenge.
 - `mark` {type: boolean | string} {optional} {callback}\
 Overrides the completion marker. The default shows a star for a maxed challenge with a completion limit above `1`. Use `false` to hide it.
 
-`context.completeChallenge(id)` awards progress while leaving the challenge active. The stock "Complete" button calls `exitChallenge`, so it also exits and resets.
+`context.completeChallenge(id)` awards progress without leaving the challenge. The stock "Complete" button calls [`exitChallenge`](01/06?s=challenges), which also exits and resets.
 
 ```js
 challenges: {
@@ -704,7 +708,7 @@ The challenge declaration supplies the goal and reward value. Apply the restrict
 
 ### milestones {type: Record<string, MilestoneDefinition>} {optional}
 
-Milestones award persistent progress automatically. After automation, the engine checks milestones and then achievements in declaration order for each layer, ordered by row. Locked layers are still checked, deactivated layers are not.
+Milestones award persistent progress automatically. The engine checks milestones and then achievements in declaration order for each layer, ordered by row. These checks run after automation and during the reset sequence. Locked layers are still checked, deactivated layers are not.
 
 - `requirementDescription` {type: string} {required} {callback} {html}\
 Explains how to earn the milestone.

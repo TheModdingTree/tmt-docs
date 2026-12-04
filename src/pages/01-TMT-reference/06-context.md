@@ -263,7 +263,7 @@ Adds a signed amount to points and total, then raises best if the resulting poin
 
 ### reset(layer) {type: boolean}
 
-Attempts a prestige reset. Checks availability, grants currency, and runs the reset sequence. Returns `false` when unavailable.
+Attempts a prestige reset using current availability and gain. An eligible reset grants currency, then runs the reset sequence unless `reset.resetsNothing` is true. Returns `false` when unavailable. See [Reset](01/01?s=reset).
 
 ### forceReset(options) {type: boolean}
 

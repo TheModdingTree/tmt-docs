@@ -26,13 +26,13 @@ The info property accepts the following properties:
 - `id` {type: string} {required}\
 Sets the location of your game's saved data in LocalStorage.
 - `name` {type: string} {required}\
-Names your game.
+Names your game and sets the browser tab title.
 - `author` {type: string} {required}\
 Names you!
 - `version` {type: string} {required}\
 The **displayed** version of your game. Should not be used for save migration, see `saveVersion`.
 - `pointsName` {type: string} {required}\
-Names the main currency of your game.
+Names the main currency in the default header and in cost and reset requirement labels that use the built-in `points` resource.
 - `initialPoints` {type: DecimalSource} {required}\
 The starting main currency amount for a new player. Must be finite.
 - `startLayer` {type: LayerHandle} {required}\

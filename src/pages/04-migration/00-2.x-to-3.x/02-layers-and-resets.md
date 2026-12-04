@@ -80,6 +80,7 @@ Starting points default to zero. `setup` calls `define` once, it isn't a per-tic
 | `getResetGain` | `reset.gain(context)` |
 | `getNextAt` | `reset.nextRequirement(context)` |
 | `canReset` | `reset.canReset(context)` for custom resets |
+| `resetsNothing` | `reset.resetsNothing`|
 | `prestigeButtonText` | `ui.resetButtonText` |
 | `resetDescription` | `ui.resetDescription` |
 | `effect`, `effectDescription` | Same names inside setup content |

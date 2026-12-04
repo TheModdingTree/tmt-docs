@@ -106,7 +106,7 @@ These attributes can be used to control selected items only:
 | Displays | `tmt-bar`, `tmt-bar-base`, `tmt-bar-fill`, `tmt-bar-text`, `tmt-infobox`, `tmt-infobox-title`, `tmt-infobox-body`, `tmt-marker` |
 | Layout | `tmt-layout-node`, `tmt-layout-section`, `tmt-layout-text`, `tmt-layout-image`, `tmt-layout-spacer`, `tmt-layout-toggle`, `tmt-layout-row`, `tmt-layout-column`, `tmt-layout-tabs`, `tmt-layout-embed`, `tmt-tabs`, `tmt-tab-panel`, `tmt-peek`, `tmt-embed-blocked`, `tmt-spacer`, `tmt-toggle` |
 | Trees | `tmt-tree-viewport`, `tmt-tree`, `tmt-compact-tree`, `tmt-tree-center`, `tmt-tree-row`, `tmt-tree-rail`, `tmt-tree-left`, `tmt-tree-right`, `tmt-tree-slot`, `tmt-tree-node`, `tmt-item-tree`, `tmt-item-tree-content`, `tmt-item-tree-row`, `tmt-branch-container`, `tmt-branches` |
-| Feedback | `tmt-popup-stack`, `tmt-popup`, `tmt-modal`, `tmt-modal-actions`, `tmt-tooltip-anchor`, `tmt-tooltip`, `tmt-tooltip-layer` |
+| Feedback | `tmt-popup-stack`, `tmt-popup`, `tmt-modal`, `tmt-modal-actions`, `tmt-tooltip-anchor`, `tmt-tooltip`, `tmt-tooltip-content`, `tmt-tooltip-layer` |
 | Panels and recovery | `tmt-back`, `tmt-engine-panel`, `tmt-options-panel`, `tmt-info-panel`, `tmt-changelog-panel`, `tmt-save-controls`, `tmt-save-error`, `tmt-form-error`, `tmt-recovery`, `tmt-endgame`, `tmt-raw-export`, `tmt-hidden` |
 
 ### State Classes

@@ -7,9 +7,10 @@ Let's give the game its own identity and look at how it earns points.
 The `info` object holds the game's basic information:
 
 - `id` selects the game's save location. Choose a unique ID for your project and keep it stable.
-- `name` and `author` tell players what they're playing and who made it.
+- `name` names your game and sets the browser tab title. 
+- `author` credits you wherever applicable.
 - `version` is the displayed version.
-- `pointsName` names the main currency.
+- `pointsName` names the main currency in the header and in built-in cost and reset requirement labels that use it.
 - `initialPoints` sets the main currency for a new game.
 - `startLayer` selects the initial layer using its handle.
 
